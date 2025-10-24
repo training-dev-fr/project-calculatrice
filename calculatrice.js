@@ -1,10 +1,11 @@
-const display = document.querySelector('.display');
+const display = document.querySelector(".display");
+
 
 let currentValue = '';
 
-document.querySelectorAll('[data-number]').forEach(button => {
+document.querySelectorAll("[data-number]").forEach(button => {
 
-  button.addEventListener('click', () => {
+  button.addEventListener("click", () => {
 
     currentValue += button.textContent;
 
@@ -12,5 +13,22 @@ document.querySelectorAll('[data-number]').forEach(button => {
     
   });
 });
-display.textContent = '0';
 
+// mettre les opérateurs dans le display
+
+document.querySelectorAll("[data-operator]").forEach(button => {
+    `
+    `
+  button.addEventListener("click", () => {
+
+    if (!currentValue || currentValue.includes("+") || currentValue.includes("-") || currentValue.includes("*") || currentValue.includes("/")) {
+      return;
+    }
+
+ 
+    currentValue += button.textContent;
+    display.textContent = currentValue;
+  });
+});
+
+display.textContent = "0";
