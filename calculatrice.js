@@ -2,16 +2,16 @@
 const numberButtons = document.querySelectorAll('[data-number]');
 const display = document.getElementById('display');
 const operatorButtons = document.querySelectorAll('[data-operator]');
-const clearButton = document.querySelector('.clear');
-const equalsButton = document.querySelector('.equals');
+// const clearButton = document.querySelector('.clear');
+// const equalsButton = document.querySelector('.equals');
 
 // Variable pour le calcul
-let currentValue = '0';
-let previousValue = '';
+let number1 = '0';
+let number2 = '';
 let operator = '';
 
 // Afficher les chiffres
-function updateDisplay(value) {
+function showDisplay(value) {
     display.innerHTML = value;
 }
 
@@ -19,13 +19,13 @@ function updateDisplay(value) {
 numberButtons.forEach(button => {
     button.addEventListener('click', function() {
         const number = this.getAttribute('data-number');
-        if (currentValue === '0') {
-            currentValue = number;
+        if (number1 === '0') {
+            number1 = number;
         } else {
-            currentValue = currentValue + number;
+            number1 = number1 + number;
         }
         
-        updateDisplay(currentValue);
+        showDisplay(number1);
     });
 });
 
@@ -33,14 +33,12 @@ numberButtons.forEach(button => {
 operatorButtons.forEach(button => {
     button.addEventListener('click', function() {
         const selectedOperator = this.getAttribute('data-operator');
-        previousValue = currentValue;
+        number2 = number1;
         operator = selectedOperator;
-        currentValue = '0';
+        number1 = '0';
         
-        updateDisplay(`${previousValue} ${operator}` );
+        showDisplay(`${number1} ${operator}`);
     });
 });
 
-        currentValue = result.toString();
-        updateDisplay(currentValue);
-        
+    showDisplay(number1);
