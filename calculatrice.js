@@ -14,6 +14,7 @@ document.querySelectorAll("[data-number]").forEach(button => {
   });
 });
 
+
 // mettre les opérateurs dans le display
 
 document.querySelectorAll("[data-operator]").forEach(button => {
@@ -28,6 +29,7 @@ document.querySelectorAll("[data-operator]").forEach(button => {
  
     currentValue += button.textContent;
     display.textContent = currentValue;
+
   });
 });
 
